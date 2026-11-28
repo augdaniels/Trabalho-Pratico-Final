@@ -84,12 +84,18 @@ public class Agendamento{
     }
 
     public void concluir(){
-        if (this.status != StatusAgendamento.CANCELADO) {
-            this.status = StatusAgendamento.CONCLUIDO;
+        if (this.status != StatusAgendamento.AGENDADO) {
+            throw new IllegalStateException(
+                    "Só é possível concluir um agendamento AGENDADO. Status atual: " + this.status);
         }
+        this.status = StatusAgendamento.CONCLUIDO;
     }
 
     public void cancelar(){
-        this.status=StatusAgendamento.CANCELADO;
+        if (this.status != StatusAgendamento.AGENDADO) {
+            throw new IllegalStateException(
+                    "Só é possível cancelar um agendamento AGENDADO. Status atual: " + this.status);
+        }
+        this.status = StatusAgendamento.CANCELADO;
     }
 }
